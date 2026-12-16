@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>404 – Page not found</title>
+<meta name="claude:search" content="A prank 404 page. A big 404 with an eye that follows the cursor. Clicking Go to homepage makes the buttons crash down and the page look hacked with glitch effects and a fake terminal. Tap three times in a row to reset. Light and dark themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E6EEF2; --ink:#1B2A41; --muted:#4F6174; --paper:#FBFCFC; --accent:#F2C230; --line:#1B2A41;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#121B27; --ink:#EAF0F4; --muted:#9FB0C0; --paper:#1B2A3B; --accent:#F2C230; --line:#EAF0F4; color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg:#121B27; --ink:#EAF0F4; --muted:#9FB0C0; --paper:#1B2A3B; --accent:#F2C230; --line:#EAF0F4; color-scheme:dark;}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  display:grid;place-items:center;padding:24px;transition:background .25s,color .25s}
+main{width:100%;max-width:560px;text-align:left}
+.num{display:flex;align-items:center;gap:clamp(4px,2vw,12px);font-weight:800;
+  font-size:clamp(96px,26vw,200px);line-height:1;letter-spacing:-.04em;margin:0 0 8px}
+.eye{position:relative;width:.72em;height:.86em;border:.09em solid var(--ink);border-radius:50%;
+  background:var(--paper);flex:none;overflow:hidden}
+.pupil{position:absolute;left:50%;top:50%;width:.3em;height:.3em;margin:-.15em 0 0 -.15em;
+  background:var(--accent);border:.045em solid var(--ink);border-radius:50%;transition:transform .08s linear}
+h1{font-size:clamp(24px,5vw,32px);margin:16px 0 8px;font-weight:800;letter-spacing:-.01em}
+p{font-size:18px;line-height:1.5;color:var(--muted);margin:0 0 8px;max-width:46ch}
+.path{display:inline-block;max-width:100%;overflow-wrap:anywhere;padding:2px 8px;border:1.5px dashed var(--line);
+  border-radius:6px;color:var(--ink);font-size:16px;background:var(--paper)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+a.btn,button.btn{font:inherit;font-weight:800;font-size:17px;padding:12px 20px;border-radius:10px;cursor:pointer;
+  text-decoration:none;border:2px solid var(--ink);display:inline-block;
+  transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.primary{background:var(--accent);color:#1B2A41}
+.secondary{background:transparent;color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn:hover{transform:translateY(-1px)}
+
+/* prank */
+@keyframes jolt{0%,100%{transform:translate(0)}20%{transform:translate(-4px,2px) rotate(-2deg)}40%{transform:translate(5px,-3px) rotate(2deg)}60%{transform:translate(-5px,-2px)}80%{transform:translate(4px,3px) rotate(1deg)}}
+@keyframes glitch{
+  0%,100%{transform:none;clip-path:none}
+  20%{transform:translate(-5px,1px) skewX(6deg)}
+  40%{transform:translate(6px,-2px);clip-path:inset(0 0 55% 0)}
+  41%{clip-path:none}
+  60%{transform:translate(-3px,2px) skewX(-8deg)}
+  80%{transform:translate(4px,0)}
+}
+.actions.jolt .btn{animation:jolt .12s linear 4}
+#term{display:none;position:fixed;left:0;right:0;bottom:0;max-height:45vh;overflow:hidden;margin:0;
+  padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;
+  color:var(--ink);background:rgba(0,0,0,.72);white-space:pre-wrap;z-index:5}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;z-index:6;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+:root.hacked{--bg:#050805;--ink:#39ff88;--muted:#39ff88;--paper:#0a140d;--accent:#ff2e4d;--line:#39ff88;color-scheme:dark}
+:root.hacked,:root.hacked body{overflow:hidden}
+:root.hacked body::after{opacity:1}
+:root.hacked #term{display:block}
+:root.hacked .num{animation:glitch .9s steps(1,end) infinite;text-shadow:3px 0 #ff2e4d,-3px 0 #00e5ff}
+:root.hacked h1{color:var(--accent);text-shadow:2px 0 #00e5ff}
+:root.hacked .btn{transform:translate(var(--dx,0),120vh) rotate(var(--rot,0deg));
+  transition:transform 1s cubic-bezier(.55,0,1,.45) var(--delay,0ms);pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  .pupil,.btn{transition:none}.btn:hover{transform:none}
+  .actions.jolt .btn,:root.hacked .num{animation:none}
+  :root.hacked .btn{transition:transform .01s}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="num" role="img" aria-label="404">
+    <span aria-hidden="true">4</span>
+    <span class="eye" aria-hidden="true"><span class="pupil" id="pupil"></span></span>
+    <span aria-hidden="true">4</span>
+  </div>
+  <h1 id="title" aria-live="polite">Page not found</h1>
+  <p id="msg">We looked everywhere but couldn’t find <span class="path" id="path">this page</span>. The link may be mistyped, or the page may have moved or been deleted.</p>
+  <div class="actions" id="actions">
+    <a class="btn primary" href="/" id="home">Go to homepage</a>
+    <button class="btn secondary" type="button" id="back">Go back</button>
+  </div>
+</main>
+<pre id="term" aria-hidden="true"></pre>
+<script>
+(function(){
+  var pupil=document.getElementById('pupil'), eye=pupil.parentNode;
+  function look(x,y){
+    var r=eye.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+    var dx=x-cx, dy=y-cy, d=Math.hypot(dx,dy)||1, max=r.width*.2, k=Math.min(d,max)/d;
+    pupil.style.transform='translate('+dx*k+'px,'+dy*k+'px)';
+  }
+  addEventListener('pointermove',function(e){look(e.clientX,e.clientY)});
+  addEventListener('touchmove',function(e){var t=e.touches[0];if(t)look(t.clientX,t.clientY)},{passive:true});
+  try{var loc=location.pathname+location.search; if(loc&&loc!=='/'){document.getElementById('path').textContent=loc;}}catch(e){}
+  document.getElementById('back').addEventListener('click',function(){
+    if(history.length>1){history.back();}else{location.href='/';}
+  });
+
+  /* ---- prank ---- */
+  var root=document.documentElement, actions=document.getElementById('actions'),
+      btns=[].slice.call(actions.querySelectorAll('.btn')), title=document.getElementById('title'),
+      para=document.getElementById('msg'), term=document.getElementById('term'),
+      origTitle=title.textContent, origMsg=para.innerHTML,
+      crashed=false, crashAt=0, timers=[], taps=[];
+  var lines=[
+    [0,'> connecting to homepage...'],
+    [600,'> bypassing firewall.......... OK'],
+    [1300,'> deleting homepage............ 100%'],
+    [2000,'> buttons: destroyed'],
+    [2700,'> ACCESS DENIED'],
+    [3400,'> this site now belongs to the 404 gang'],
+    [5600,'> (just kidding) tap 3 times in a row to recover']
+  ];
+  function rand(a,b){return a+Math.random()*(b-a);}
+  function later(fn,ms){timers.push(setTimeout(fn,ms));}
+  function crash(){
+    if(crashed){return;}
+    crashed=true;crashAt=Date.now();taps=[];
+    actions.classList.add('jolt');
+    later(function(){
+      actions.classList.remove('jolt');
+      btns.forEach(function(b,i){
+        b.style.setProperty('--dx',Math.round(rand(-50,50))+'px');
+        b.style.setProperty('--rot',Math.round(rand(-80,80))+'deg');
+        b.style.setProperty('--delay',(i*140)+'ms');
+      });
+      root.classList.add('hacked');
+      title.textContent='SYSTEM HACKED';
+      para.textContent='Your homepage was taken over by a very serious hacker. (Not really.)';
+      term.textContent='';
+      lines.forEach(function(l){later(function(){term.textContent+=l[1]+'\n';},l[0]);});
+    },480);
+  }
+  function reset(){
+    timers.forEach(clearTimeout);timers=[];
+    crashed=false;taps=[];
+    root.classList.remove('hacked');
+    actions.classList.remove('jolt');
+    title.textContent=origTitle;para.innerHTML=origMsg;
+    term.textContent='';
+  }
+  document.getElementById('home').addEventListener('click',function(e){e.preventDefault();crash();});
+  addEventListener('pointerdown',function(){
+    if(!crashed||Date.now()-crashAt<1500){return;}
+    var n=Date.now();taps.push(n);taps=taps.slice(-3);
+    if(taps.length===3&&taps[2]-taps[0]<1200){reset();}
+  });
+})();
+</script>
+</body>
+</html>
